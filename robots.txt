@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jegathiswaran-qa.github.io/QA-profile/sitemap.xml
