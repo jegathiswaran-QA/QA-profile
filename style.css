@@ -3438,6 +3438,11 @@ body.light .cert-stage img {
     padding: 20px 16px;
   }
 
+  .modal.cert-modal {
+    align-items: center;
+    padding: 16px;
+  }
+
   .cert-stage {
     padding: 6px;
   }
