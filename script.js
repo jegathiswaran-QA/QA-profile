@@ -20,7 +20,7 @@ const syncTheme=()=>{
   themeBtn.setAttribute("aria-checked",isLight);
   themeBtn.setAttribute("aria-label",isLight?"Switch to dark theme":"Switch to light theme");
 };
-if(localStorage.theme==="light")document.body.classList.add("light");
+if(localStorage.theme==="dark")document.body.classList.remove("light");
 syncTheme();
 themeBtn.onclick=()=>{
   document.body.classList.toggle("light");
@@ -41,14 +41,20 @@ document.querySelectorAll(".sgroup").forEach(g=>{showIO.observe(g);openIO.observ
 const cio=new IntersectionObserver(es=>es.forEach(e=>{const el=e.target,n=+el.dataset.count;clearInterval(el._t);if(!e.isIntersecting){if(e.intersectionRatio===0)el.textContent=0;return}let v=0;el.textContent=0;el._t=setInterval(()=>{el.textContent=++v;if(v>=n)clearInterval(el._t)},n>5?110:300)}),{threshold:[0,.6]});
 document.querySelectorAll("[data-count]").forEach(el=>cio.observe(el));
 
-// Hire me modal
-const modal=document.getElementById("hire");
-const openHire=e=>{e&&e.preventDefault();modal.classList.add("open");modal.setAttribute("aria-hidden","false");setTimeout(()=>modal.querySelector("input").focus(),250)};
-const closeHire=()=>{modal.classList.remove("open");modal.setAttribute("aria-hidden","true")};
-document.querySelectorAll("[data-open-hire]").forEach(b=>b.addEventListener("click",openHire));
-modal.querySelector(".modal-x").onclick=closeHire;
-modal.addEventListener("click",e=>{if(e.target===modal)closeHire()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeHire()});
+// Modals (Hire me & Certificate preview)
+const bindModal=(el,sel,focusSel=".modal-x")=>{
+  if(!el)return()=>{};
+  let last=null;
+  const open=e=>{e&&e.preventDefault();last=document.activeElement;el.classList.add("open");el.setAttribute("aria-hidden","false");setTimeout(()=>el.querySelector(focusSel)?.focus(),250)};
+  const close=()=>{if(!el.classList.contains("open"))return;el.classList.remove("open");el.setAttribute("aria-hidden","true");last?.focus?.()};
+  document.querySelectorAll(sel).forEach(b=>b.addEventListener("click",open));
+  el.querySelector(".modal-x")?.addEventListener("click",close);
+  el.addEventListener("click",e=>{if(e.target===el)close()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+  return close;
+};
+const closeHire=bindModal(document.getElementById("hire"),"[data-open-hire]","input");
+bindModal(document.getElementById("certModal"),"[data-open-cert]",".modal-x");
 document.getElementById("hireForm").addEventListener("submit",async e=>{
   e.preventDefault();
   const form=e.target,note=document.getElementById("formNote"),btn=form.querySelector("button[type=submit]");
@@ -114,6 +120,8 @@ tag(".stat","",.15);
 tag(".item","from-l",.1);
 tag(".grid.two .card","",.15);
 tag(".dcard","",.1,3);
+tag(".award-media","from-l",0);
+tag(".award-info","from-r",.1);
 tag("#contact .center,#contact .cta,#contact .title","",.15);
 // alternate left/right for domain cards by column
 document.querySelectorAll(".dcard").forEach((el,i)=>el.classList.add(i%3===0?"from-l":i%3===2?"from-r":"zoom"));
