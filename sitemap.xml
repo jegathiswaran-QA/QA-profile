@@ -1,9 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://jegathiswaran-qa.github.io/QA-profile/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://jegathiswaran-qa.github.io/QA-profile/profile.jpg</image:loc>
+      <image:title>Jegathiswaran U – QA Engineer</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jegathiswaran-qa.github.io/QA-profile/award-certificate.jpg</image:loc>
+      <image:title>Certificate of Appreciation – Jegathiswaran U (Webnox Technologies Pvt Ltd)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://jegathiswaran-qa.github.io/QA-profile/resume.pdf</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
 </urlset>
