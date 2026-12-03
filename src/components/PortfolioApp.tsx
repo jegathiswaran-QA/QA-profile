@@ -1,0 +1,235 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { NAV_LINKS } from "@/data/portfolio";
+import { About } from "./About";
+import { Awards } from "./Awards";
+import { Contact } from "./Contact";
+import { Domains } from "./Domains";
+import { Education } from "./Education";
+import { Experience } from "./Experience";
+import { Hero } from "./Hero";
+import { CertModal, HireModal } from "./Modals";
+import { Navbar } from "./Navbar";
+import { Skills } from "./Skills";
+
+export function PortfolioApp() {
+  const progressRef = useRef<HTMLDivElement>(null);
+  const [isLight, setIsLight] = useState(true);
+  const [activeSection, setActiveSection] = useState("");
+  const [showTop, setShowTop] = useState(false);
+  const [navHidden, setNavHidden] = useState(false);
+  const [hireOpen, setHireOpen] = useState(false);
+  const [certOpen, setCertOpen] = useState(false);
+
+  // Sync theme with body class set by inline pre-hydration script
+  useEffect(() => {
+    setIsLight(document.body.classList.contains("light"));
+  }, []);
+
+  const toggleTheme = useCallback(() => {
+    document.body.classList.toggle("light");
+    const nextLight = document.body.classList.contains("light");
+    localStorage.theme = nextLight ? "light" : "dark";
+    setIsLight(nextLight);
+  }, []);
+
+  // Scroll progress (direct DOM transform), sticky nav visibility, back-to-top, timeline fill
+  useEffect(() => {
+    const tl = document.querySelector<HTMLElement>(".timeline");
+    let lastY = window.scrollY;
+    let lastShowTop = lastY > 500;
+    let lastNavHidden = false;
+    let ticking = false;
+
+    const update = () => {
+      const y = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+      }
+
+      const nextShowTop = y > 500;
+      if (nextShowTop !== lastShowTop) {
+        lastShowTop = nextShowTop;
+        setShowTop(nextShowTop);
+      }
+
+      const nextNavHidden = y > lastY && y > 300;
+      if (nextNavHidden !== lastNavHidden) {
+        lastNavHidden = nextNavHidden;
+        setNavHidden(nextNavHidden);
+      }
+      lastY = y;
+
+      if (tl) {
+        const r = tl.getBoundingClientRect();
+        const p = Math.min(
+          1,
+          Math.max(0, (window.innerHeight * 0.72 - r.top) / r.height),
+        );
+        tl.style.setProperty("--tl", `${p * 100}%`);
+      }
+      ticking = false;
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        requestAnimationFrame(update);
+        ticking = true;
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    update();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Fast one-shot IntersectionObservers for reveals, skill groups, count-ups, and nav spy
+  useEffect(() => {
+    // 1) Section reveals (one-shot so scrolling back never stalls)
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("visible");
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.05, rootMargin: "0px 0px -4% 0px" },
+    );
+    document.querySelectorAll(".reveal").forEach((s) => io.observe(s));
+
+    // 2) Skills groups open smoothly as they enter and stay readable
+    const skillIO = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("shown", "open");
+            skillIO.unobserve(e.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -6% 0px", threshold: 0.05 },
+    );
+    document.querySelectorAll(".sgroup").forEach((g) => skillIO.observe(g));
+
+    // 3) Count-up numbers (one-shot, snappy)
+    const countTimers = new WeakMap<HTMLElement, ReturnType<typeof setInterval>>();
+    const cio = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          const el = e.target as HTMLElement;
+          const n = Number(el.dataset.count || 0);
+          cio.unobserve(el);
+
+          let v = 0;
+          el.textContent = "0";
+          const t = setInterval(
+            () => {
+              v += 1;
+              el.textContent = String(v);
+              if (v >= n) clearInterval(t);
+            },
+            n > 5 ? 55 : 130,
+          );
+          countTimers.set(el, t);
+        });
+      },
+      { threshold: 0.25 },
+    );
+    document.querySelectorAll("[data-count]").forEach((el) => cio.observe(el));
+
+    // 4) Active nav link spy
+    const spy = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActiveSection(e.target.id);
+        });
+      },
+      { rootMargin: "-40% 0px -50% 0px" },
+    );
+    NAV_LINKS.forEach((l) => {
+      const target = document.getElementById(l.href.slice(1));
+      if (target) spy.observe(target);
+    });
+
+    // 5) Crisp staggered child reveals (one-shot)
+    const rvIO = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("in");
+            rvIO.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.05, rootMargin: "0px 0px -3% 0px" },
+    );
+
+    const tag = (sel: string, cls: string, step = 0.05, cycle = 0) => {
+      document.querySelectorAll<HTMLElement>(sel).forEach((el, i) => {
+        if (cls) el.classList.add(...cls.split(" ").filter(Boolean));
+        el.classList.add("rv");
+        el.style.setProperty("--d", `${(cycle ? i % cycle : i) * step}s`);
+        rvIO.observe(el);
+      });
+    };
+
+    tag(".avatar", "zoom", 0);
+    tag(".about p", "from-r", 0);
+    tag(".stat", "", 0.06);
+    tag(".item", "from-l", 0.05);
+    tag(".dcard", "", 0.045, 3);
+    tag(".award-media", "from-l", 0);
+    tag(".award-info", "from-r", 0.05);
+    tag("#contact .center, #contact .cta, #contact .title", "", 0.05);
+
+    document.querySelectorAll<HTMLElement>(".dcard").forEach((el, i) => {
+      el.classList.add(i % 3 === 0 ? "from-l" : i % 3 === 2 ? "from-r" : "zoom");
+    });
+
+    document.querySelectorAll<HTMLElement>(".ecard").forEach((el, i) => {
+      el.classList.add("rv", i ? "from-r" : "from-l");
+      el.style.setProperty("--d", `${i * 0.06}s`);
+      rvIO.observe(el);
+    });
+
+    return () => {
+      io.disconnect();
+      skillIO.disconnect();
+      cio.disconnect();
+      spy.disconnect();
+      rvIO.disconnect();
+    };
+  }, []);
+
+  return (
+    <>
+      <Navbar
+        activeSection={activeSection}
+        navHidden={navHidden}
+        progressRef={progressRef}
+        isLight={isLight}
+        onToggleTheme={toggleTheme}
+        onOpenHire={() => setHireOpen(true)}
+      />
+
+      <main>
+        <Hero onOpenHire={() => setHireOpen(true)} />
+        <About />
+        <Skills />
+        <Experience />
+        <Education />
+        <Awards onOpenCert={() => setCertOpen(true)} />
+        <Domains />
+        <Contact showTop={showTop} />
+      </main>
+
+      <HireModal open={hireOpen} onClose={() => setHireOpen(false)} />
+      <CertModal open={certOpen} onClose={() => setCertOpen(false)} />
+    </>
+  );
+}
