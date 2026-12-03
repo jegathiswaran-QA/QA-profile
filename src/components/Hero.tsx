@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Mail } from "lucide-react";
+import { ArrowUpRight, Check, Download, Mail, Sparkles } from "lucide-react";
 import { BASE_PATH, PROFILE, QA_TABS } from "@/data/portfolio";
 
 interface HeroProps {
@@ -16,7 +16,7 @@ export function Hero({ onOpenHire }: HeroProps) {
   const [activeTab, setActiveTab] = useState(0);
   const pausedRef = useRef(false);
 
-  // Typing animation
+  // Snappy typing effect
   useEffect(() => {
     let wordIdx = 0;
     let charIdx = 0;
@@ -54,7 +54,7 @@ export function Hero({ onOpenHire }: HeroProps) {
     return () => clearInterval(id);
   }, []);
 
-  // Interactive pointer spotlight & 3D tilt
+  // Pointer spotlight & subtle 3D tilt
   useEffect(() => {
     if (!window.matchMedia("(pointer:fine)").matches) return;
     const hero = heroRef.current;
@@ -74,8 +74,8 @@ export function Hero({ onOpenHire }: HeroProps) {
       const y = (e.clientY - r.top) / r.height;
       card.style.setProperty("--cx", `${(x * 100).toFixed(1)}%`);
       card.style.setProperty("--cy", `${(y * 100).toFixed(1)}%`);
-      card.style.setProperty("--rx", `${((0.5 - y) * 7).toFixed(2)}deg`);
-      card.style.setProperty("--ry", `${((x - 0.5) * 8).toFixed(2)}deg`);
+      card.style.setProperty("--rx", `${((0.5 - y) * 6).toFixed(2)}deg`);
+      card.style.setProperty("--ry", `${((x - 0.5) * 7).toFixed(2)}deg`);
     };
 
     const onCardLeave = () => {
@@ -99,9 +99,8 @@ export function Hero({ onOpenHire }: HeroProps) {
     <section id="home" className="hero" ref={heroRef}>
       <div className="hero-bg" aria-hidden="true">
         <div className="hb-mesh" />
+        <div className="hb-grid" />
         <div className="hb-dots" />
-        <div className="hb-beam b1" />
-        <div className="hb-beam b2" />
         <div className="hb-spot" id="heroSpot" />
       </div>
 
@@ -110,7 +109,10 @@ export function Hero({ onOpenHire }: HeroProps) {
           <p className="hello">Hi, I&apos;m</p>
           <h1>{PROFILE.name}</h1>
           <h2>
-            {PROFILE.role}
+            <span className="role-pill">
+              <Sparkles aria-hidden="true" />
+              {PROFILE.role}
+            </span>
             <span className="typed-line">
               I ensure <span id="typed">{typedText}</span>
               <span className="cursor">|</span>
@@ -129,8 +131,10 @@ export function Hero({ onOpenHire }: HeroProps) {
               }}
             >
               Get in touch
+              <ArrowUpRight className="btn-ico" aria-hidden="true" />
             </a>
             <a href={`${BASE_PATH}/resume.pdf`} className="btn ghost" download>
+              <Download className="btn-ico" aria-hidden="true" />
               Download Resume
             </a>
             <a
@@ -214,7 +218,10 @@ export function Hero({ onOpenHire }: HeroProps) {
                   {tab.rows.map((row) => (
                     <div key={row.label} className="qa-row">
                       <span>
-                        <em>&#10003;</em> {row.label}
+                        <em>
+                          <Check aria-hidden="true" />
+                        </em>
+                        {row.label}
                       </span>
                       <b>{row.status}</b>
                     </div>
@@ -239,6 +246,10 @@ export function Hero({ onOpenHire }: HeroProps) {
                 <div>
                   <strong>9 Domains</strong>
                   <small>End-to-End Tested</small>
+                </div>
+                <div>
+                  <strong>4 Stacks</strong>
+                  <small>Web · Mobile · AI</small>
                 </div>
               </div>
             </div>

@@ -2,6 +2,7 @@
 
 import { Maximize2, ZoomIn } from "lucide-react";
 import { AWARD, BASE_PATH } from "@/data/portfolio";
+import { SectionHead } from "./SectionHead";
 
 interface AwardsProps {
   onOpenCert: () => void;
@@ -10,10 +11,13 @@ interface AwardsProps {
 export function Awards({ onOpenCert }: AwardsProps) {
   return (
     <section id="awards" className="reveal">
-      <h3 className="title">Awards &amp; Recognition</h3>
-      <p className="subtitle">
-        Honoured for quality precision, ownership and attention to detail.
-      </p>
+      <SectionHead
+        index="05"
+        eyebrow="Recognition"
+        title="Awards & Recognition"
+        subtitle="Honoured for quality precision, ownership and attention to detail."
+      />
+
       <article className="award-card">
         <div className="award-media">
           <button

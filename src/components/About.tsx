@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
-import { Bot, Calendar, Layers } from "lucide-react";
+import { Bot, Calendar, Layers, MapPin } from "lucide-react";
 import { BASE_PATH, PROFILE, STATS, type StatItem } from "@/data/portfolio";
+import { SectionHead } from "./SectionHead";
 
 const STAT_ICONS: Record<StatItem["id"], typeof Calendar> = {
   years: Calendar,
@@ -11,7 +12,13 @@ const STAT_ICONS: Record<StatItem["id"], typeof Calendar> = {
 export function About() {
   return (
     <section id="about" className="reveal">
-      <h3 className="title">About me</h3>
+      <SectionHead
+        index="01"
+        eyebrow="About"
+        title="About me"
+        subtitle="Quality-focused engineering across mobile, web, and AI-assisted workflows."
+      />
+
       <div className="about">
         <div className="avatar">
           <img
@@ -20,10 +27,17 @@ export function About() {
             height={1024}
             alt="Jegathiswaran U – QA Engineer"
           />
+          <span className="avatar-badge">
+            <MapPin aria-hidden="true" />
+            {PROFILE.location}
+          </span>
         </div>
 
-        <div>
-          <p>{PROFILE.about}</p>
+        <div className="about-body">
+          <div className="about-card">
+            <p>{PROFILE.about}</p>
+          </div>
+
           <div className="stats">
             {STATS.map((stat) => {
               const Icon = STAT_ICONS[stat.id];

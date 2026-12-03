@@ -1,14 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ChevronUp } from "lucide-react";
+import { ArrowUpRight, ChevronUp, Mail, Phone } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 
 interface ContactProps {
   showTop: boolean;
+  onOpenHire: () => void;
 }
 
-export function Contact({ showTop }: ContactProps) {
+export function Contact({ showTop, onOpenHire }: ContactProps) {
   const [year, setYear] = useState(2026);
 
   useEffect(() => {
@@ -18,25 +19,39 @@ export function Contact({ showTop }: ContactProps) {
   return (
     <>
       <section id="contact" className="reveal">
-        <h3 className="title">Let&apos;s work together</h3>
-        <p className="center">
-          I&apos;m open to QA opportunities. Based in {PROFILE.location}.
-        </p>
-        <div className="cta center-flex">
-          <a className="btn" href={`mailto:${PROFILE.email}`}>
-            {PROFILE.email}
-          </a>
-          <a
-            className="btn ghost"
-            href={PROFILE.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            LinkedIn
-          </a>
-          <a className="btn ghost" href={PROFILE.phoneHref}>
-            {PROFILE.phone}
-          </a>
+        <div className="contact-box">
+          <h3>Let&apos;s work together</h3>
+          <p className="center">
+            Looking for a detail-oriented QA Engineer for Android, iOS, Web,
+            Flutter, or AI-assisted automation? Based in {PROFILE.location}.
+          </p>
+          <div className="cta center-flex">
+            <button
+              type="button"
+              className="btn contact-primary"
+              onClick={onOpenHire}
+            >
+              Send an enquiry
+              <ArrowUpRight className="btn-ico" aria-hidden="true" />
+            </button>
+            <a className="btn ghost" href={`mailto:${PROFILE.email}`}>
+              <Mail className="btn-ico" aria-hidden="true" />
+              {PROFILE.email}
+            </a>
+            <a
+              className="btn ghost"
+              href={PROFILE.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn
+              <ArrowUpRight className="btn-ico" aria-hidden="true" />
+            </a>
+            <a className="btn ghost" href={PROFILE.phoneHref}>
+              <Phone className="btn-ico" aria-hidden="true" />
+              {PROFILE.phone}
+            </a>
+          </div>
         </div>
       </section>
 

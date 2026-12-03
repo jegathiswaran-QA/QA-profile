@@ -11,6 +11,7 @@ import {
   Users,
 } from "lucide-react";
 import { DOMAINS, type DomainItem } from "@/data/portfolio";
+import { SectionHead } from "./SectionHead";
 
 const DOMAIN_ICONS: Record<DomainItem["id"], typeof ShoppingCart> = {
   ecommerce: ShoppingCart,
@@ -27,12 +28,15 @@ const DOMAIN_ICONS: Record<DomainItem["id"], typeof ShoppingCart> = {
 export function Domains() {
   return (
     <section id="domain" className="reveal">
-      <h3 className="title">Domain Knowledge</h3>
-      <p className="subtitle">
-        Business domains I have tested and understand end to end.
-      </p>
+      <SectionHead
+        index="06"
+        eyebrow="Domains"
+        title="Domain Knowledge"
+        subtitle="Business domains I have tested and understand end to end."
+      />
+
       <div className="dgrid">
-        {DOMAINS.map((domain) => {
+        {DOMAINS.map((domain, idx) => {
           const Icon = DOMAIN_ICONS[domain.id];
           return (
             <article
@@ -40,8 +44,11 @@ export function Domains() {
               className="dcard"
               style={{ "--h": domain.hue } as CSSProperties}
             >
-              <div className="dico">
-                <Icon />
+              <div className="dhead">
+                <div className="dico">
+                  <Icon />
+                </div>
+                <span className="dnum">{String(idx + 1).padStart(2, "0")}</span>
               </div>
               <h4>{domain.title}</h4>
               <p>{domain.description}</p>

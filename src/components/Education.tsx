@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { Award, Calendar, GraduationCap, MapPin } from "lucide-react";
 import { EDUCATION, type EducationItem } from "@/data/portfolio";
+import { SectionHead } from "./SectionHead";
 
 const EDU_ICONS: Record<EducationItem["id"], typeof GraduationCap> = {
   degree: GraduationCap,
@@ -10,7 +11,12 @@ const EDU_ICONS: Record<EducationItem["id"], typeof GraduationCap> = {
 export function Education() {
   return (
     <section id="education" className="reveal">
-      <h3 className="title">Education &amp; Certification</h3>
+      <SectionHead
+        index="04"
+        eyebrow="Credentials"
+        title="Education & Certification"
+      />
+
       <div className="edugrid">
         {EDUCATION.map((item) => {
           const Icon = EDU_ICONS[item.id];

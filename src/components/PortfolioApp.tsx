@@ -101,17 +101,17 @@ export function PortfolioApp() {
     );
     document.querySelectorAll(".reveal").forEach((s) => io.observe(s));
 
-    // 2) Skills groups open smoothly as they enter and stay readable
+    // 2) Skills groups reveal in bento layout
     const skillIO = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
           if (e.isIntersecting) {
-            e.target.classList.add("shown", "open");
+            e.target.classList.add("shown");
             skillIO.unobserve(e.target);
           }
         });
       },
-      { rootMargin: "0px 0px -6% 0px", threshold: 0.05 },
+      { rootMargin: "0px 0px -4% 0px", threshold: 0.05 },
     );
     document.querySelectorAll(".sgroup").forEach((g) => skillIO.observe(g));
 
@@ -142,15 +142,19 @@ export function PortfolioApp() {
     );
     document.querySelectorAll("[data-count]").forEach((el) => cio.observe(el));
 
-    // 4) Active nav link spy
+    // 4) Active nav link spy (including #home to clear selection at top)
     const spy = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
-          if (e.isIntersecting) setActiveSection(e.target.id);
+          if (e.isIntersecting) {
+            setActiveSection(e.target.id === "home" ? "" : e.target.id);
+          }
         });
       },
       { rootMargin: "-40% 0px -50% 0px" },
     );
+    const homeTarget = document.getElementById("home");
+    if (homeTarget) spy.observe(homeTarget);
     NAV_LINKS.forEach((l) => {
       const target = document.getElementById(l.href.slice(1));
       if (target) spy.observe(target);
@@ -185,7 +189,7 @@ export function PortfolioApp() {
     tag(".dcard", "", 0.045, 3);
     tag(".award-media", "from-l", 0);
     tag(".award-info", "from-r", 0.05);
-    tag("#contact .center, #contact .cta, #contact .title", "", 0.05);
+    tag("#contact .contact-box", "zoom", 0);
 
     document.querySelectorAll<HTMLElement>(".dcard").forEach((el, i) => {
       el.classList.add(i % 3 === 0 ? "from-l" : i % 3 === 2 ? "from-r" : "zoom");
@@ -225,7 +229,7 @@ export function PortfolioApp() {
         <Education />
         <Awards onOpenCert={() => setCertOpen(true)} />
         <Domains />
-        <Contact showTop={showTop} />
+        <Contact showTop={showTop} onOpenHire={() => setHireOpen(true)} />
       </main>
 
       <HireModal open={hireOpen} onClose={() => setHireOpen(false)} />
