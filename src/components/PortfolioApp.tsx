@@ -97,7 +97,7 @@ export function PortfolioApp() {
           }
         });
       },
-      { threshold: 0.05, rootMargin: "0px 0px -4% 0px" },
+      { threshold: 0.01, rootMargin: "40px 0px 80px 0px" },
     );
     document.querySelectorAll(".reveal").forEach((s) => io.observe(s));
 
@@ -111,7 +111,7 @@ export function PortfolioApp() {
           }
         });
       },
-      { rootMargin: "0px 0px -4% 0px", threshold: 0.05 },
+      { rootMargin: "40px 0px 80px 0px", threshold: 0.01 },
     );
     document.querySelectorAll(".sgroup").forEach((g) => skillIO.observe(g));
 
@@ -170,7 +170,7 @@ export function PortfolioApp() {
           }
         });
       },
-      { threshold: 0.05, rootMargin: "0px 0px -3% 0px" },
+      { threshold: 0.01, rootMargin: "40px 0px 100px 0px" },
     );
 
     const tag = (sel: string, cls: string, step = 0.05, cycle = 0) => {
@@ -183,7 +183,7 @@ export function PortfolioApp() {
     };
 
     tag(".avatar", "zoom", 0);
-    tag(".about p", "from-r", 0);
+    tag(".about-card", "from-r", 0);
     tag(".stat", "", 0.06);
     tag(".item", "from-l", 0.05);
     tag(".dcard", "", 0.045, 3);

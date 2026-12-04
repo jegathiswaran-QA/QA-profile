@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { Bot, Calendar, Layers, MapPin } from "lucide-react";
+import { Bot, Calendar, Layers } from "lucide-react";
 import { BASE_PATH, PROFILE, STATS, type StatItem } from "@/data/portfolio";
 import { SectionHead } from "./SectionHead";
 
@@ -27,10 +27,6 @@ export function About() {
             height={1024}
             alt="Jegathiswaran U – QA Engineer"
           />
-          <span className="avatar-badge">
-            <MapPin aria-hidden="true" />
-            {PROFILE.location}
-          </span>
         </div>
 
         <div className="about-body">
