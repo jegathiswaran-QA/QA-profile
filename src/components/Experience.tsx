@@ -12,13 +12,20 @@ export function Experience() {
       />
 
       <div className="timeline">
-        {EXPERIENCE.map((item) => {
+        {EXPERIENCE.map((item, idx) => {
           const stackTags = item.stack.split(" · ");
+          const [roleTitle, company] = item.role.split(" · ");
           return (
-            <div key={item.role} className="item">
-              <article className="exp-card">
+            <div
+              key={item.role}
+              className={`item${idx === 0 ? " item-latest" : ""}`}
+            >
+              <article className="exp-card" data-spotlight>
                 <div className="exp-top">
-                  <h4>{item.role}</h4>
+                  <div className="exp-role-group">
+                    <h4>{roleTitle}</h4>
+                    {company ? <p className="exp-company">{company}</p> : null}
+                  </div>
                   <span className="exp-period">{item.period}</span>
                 </div>
                 <div className="exp-tags">

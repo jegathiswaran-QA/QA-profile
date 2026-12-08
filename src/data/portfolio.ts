@@ -90,14 +90,14 @@ export const STATS: StatItem[] = [
     suffix: "+",
     label: "Years of Experience",
     colorDark: "124,92,255",
-    colorLight: "109,74,255",
+    colorLight: "91,61,245",
   },
   {
     id: "domains",
     count: 9,
     label: "Domain Knowledge",
-    colorDark: "0,212,255",
-    colorLight: "2,132,199",
+    colorDark: "229,184,75",
+    colorLight: "168,115,18",
   },
   {
     id: "ai",

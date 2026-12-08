@@ -18,7 +18,7 @@ export function Awards({ onOpenCert }: AwardsProps) {
         subtitle="Honoured for quality precision, ownership and attention to detail."
       />
 
-      <article className="award-card">
+      <article className="award-card" data-spotlight>
         <div className="award-media">
           <button
             type="button"

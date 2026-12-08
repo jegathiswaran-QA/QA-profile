@@ -12,11 +12,11 @@ const SKILL_ICONS: Record<SkillGroup["id"], typeof CheckSquare> = {
 };
 
 const BENTO_SPANS: Record<SkillGroup["id"], string> = {
-  manual: "span-7",
-  automation: "span-5",
-  process: "span-5",
+  manual: "span-6",
+  automation: "span-6",
+  process: "span-4",
   tools: "span-3",
-  dev: "span-4",
+  dev: "span-5",
 };
 
 export function Skills() {
@@ -36,6 +36,7 @@ export function Skills() {
             <div
               key={group.id}
               className={`sgroup shown open ${group.colorClass} ${BENTO_SPANS[group.id]}`}
+              data-spotlight
               style={{ "--i": idx } as CSSProperties}
             >
               <div className="shead">

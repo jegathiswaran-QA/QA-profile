@@ -24,6 +24,7 @@ export function Education() {
             <article
               key={item.title}
               className="ecard"
+              data-spotlight
               style={{ "--c": item.colorDark } as CSSProperties}
               data-year={item.yearWatermark}
             >

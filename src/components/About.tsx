@@ -30,7 +30,11 @@ export function About() {
         </div>
 
         <div className="about-body">
-          <div className="about-card">
+          <div className="about-card" data-spotlight>
+            <div className="about-card-head">
+              <span className="about-kicker">Profile Summary</span>
+              <span className="about-focus">Manual · Mobile · AI QA</span>
+            </div>
             <p>{PROFILE.about}</p>
           </div>
 
@@ -41,12 +45,13 @@ export function About() {
                 <div
                   key={stat.id}
                   className="stat"
+                  data-spotlight
                   style={{ "--c": stat.colorDark } as CSSProperties}
                 >
-                  <div className="sico">
-                    <Icon />
-                  </div>
-                  <div>
+                  <div className="stat-top">
+                    <div className="sico">
+                      <Icon />
+                    </div>
                     <b>
                       {stat.count !== undefined ? (
                         <>
@@ -57,8 +62,8 @@ export function About() {
                         stat.staticValue
                       )}
                     </b>
-                    <span>{stat.label}</span>
                   </div>
+                  <span className="stat-label">{stat.label}</span>
                 </div>
               );
             })}

@@ -1,15 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { type RefObject, useEffect, useState } from "react";
 import { ArrowUpRight, ChevronUp, Mail, Phone } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 
 interface ContactProps {
   showTop: boolean;
+  topRingRef: RefObject<SVGCircleElement | null>;
   onOpenHire: () => void;
 }
 
-export function Contact({ showTop, onOpenHire }: ContactProps) {
+export function Contact({ showTop, topRingRef, onOpenHire }: ContactProps) {
   const [year, setYear] = useState(2026);
 
   useEffect(() => {
@@ -19,7 +20,7 @@ export function Contact({ showTop, onOpenHire }: ContactProps) {
   return (
     <>
       <section id="contact" className="reveal">
-        <div className="contact-box">
+        <div className="contact-box" data-spotlight>
           <h3>Let&apos;s work together</h3>
           <p className="center">
             Looking for a detail-oriented QA Engineer for Android, iOS, Web,
@@ -66,7 +67,11 @@ export function Contact({ showTop, onOpenHire }: ContactProps) {
         className={showTop ? "show" : undefined}
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       >
-        <ChevronUp />
+        <svg className="top-ring" viewBox="0 0 46 46" aria-hidden="true">
+          <circle className="track" cx="23" cy="23" r="20" />
+          <circle ref={topRingRef} className="fill" cx="23" cy="23" r="20" />
+        </svg>
+        <ChevronUp className="top-ico" />
       </button>
     </>
   );

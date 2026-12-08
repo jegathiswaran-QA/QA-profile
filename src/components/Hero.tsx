@@ -1,8 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, Download, Mail, Sparkles } from "lucide-react";
 import { BASE_PATH, PROFILE, QA_TABS } from "@/data/portfolio";
+
+const PLATFORM_TAB_MAP: Record<string, number> = {
+  Web: 0,
+  Android: 1,
+  iOS: 1,
+  Flutter: 1,
+  "Antigravity AI": 2,
+};
 
 interface HeroProps {
   onOpenHire: () => void;
@@ -160,9 +168,24 @@ export function Hero({ onOpenHire }: HeroProps) {
           </div>
 
           <div className="platforms" aria-label="Platforms and expertise">
-            {PROFILE.platforms.map((platform) => (
-              <span key={platform}>{platform}</span>
-            ))}
+            {PROFILE.platforms.map((platform) => {
+              const targetTab = PLATFORM_TAB_MAP[platform] ?? 0;
+              const isSelected = activeTab === targetTab;
+              return (
+                <button
+                  key={platform}
+                  type="button"
+                  className={`platform-chip${isSelected ? " active" : ""}`}
+                  aria-pressed={isSelected}
+                  onClick={() => {
+                    pausedRef.current = true;
+                    setActiveTab(targetTab);
+                  }}
+                >
+                  {platform}
+                </button>
+              );
+            })}
           </div>
         </div>
 
@@ -170,6 +193,7 @@ export function Hero({ onOpenHire }: HeroProps) {
           <div
             className="qa-card"
             id="qaCard"
+            data-spotlight
             ref={cardRef}
             onPointerEnter={() => {
               pausedRef.current = true;
@@ -191,7 +215,13 @@ export function Hero({ onOpenHire }: HeroProps) {
               </span>
             </div>
 
-            <div className="qa-tabs" role="tablist" aria-label="QA focus areas">
+            <div
+              className="qa-tabs"
+              role="tablist"
+              aria-label="QA focus areas"
+              style={{ "--tab": activeTab } as CSSProperties}
+            >
+              <span className="qa-tab-thumb" aria-hidden="true" />
               {QA_TABS.map((tab, idx) => (
                 <button
                   key={tab.key}
@@ -215,8 +245,12 @@ export function Hero({ onOpenHire }: HeroProps) {
                   key={tab.key}
                   className={`qa-pane${activeTab === idx ? " active" : ""}`}
                 >
-                  {tab.rows.map((row) => (
-                    <div key={row.label} className="qa-row">
+                  {tab.rows.map((row, rIdx) => (
+                    <div
+                      key={row.label}
+                      className="qa-row"
+                      style={{ "--r": rIdx } as CSSProperties}
+                    >
                       <span>
                         <em>
                           <Check aria-hidden="true" />

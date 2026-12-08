@@ -7,6 +7,7 @@ import { NAV_LINKS, PROFILE } from "@/data/portfolio";
 interface NavbarProps {
   activeSection: string;
   navHidden: boolean;
+  scrolled: boolean;
   progressRef: RefObject<HTMLDivElement | null>;
   isLight: boolean;
   onToggleTheme: () => void;
@@ -16,6 +17,7 @@ interface NavbarProps {
 export function Navbar({
   activeSection,
   navHidden,
+  scrolled,
   progressRef,
   isLight,
   onToggleTheme,
@@ -36,7 +38,9 @@ export function Navbar({
   return (
     <>
       <div id="progress" ref={progressRef} aria-hidden="true" />
-      <header className={`nav${navHidden && !menuOpen ? " hide" : ""}`}>
+      <header
+        className={`nav${navHidden && !menuOpen ? " hide" : ""}${scrolled ? " scrolled" : ""}`}
+      >
         <div className="nav-shell">
           <a href="#home" className="logo">
             <span className="logo-mark" aria-hidden="true" />

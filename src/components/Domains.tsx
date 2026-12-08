@@ -42,6 +42,7 @@ export function Domains() {
             <article
               key={domain.id}
               className="dcard"
+              data-spotlight
               style={{ "--h": domain.hue } as CSSProperties}
             >
               <div className="dhead">
@@ -50,8 +51,10 @@ export function Domains() {
                 </div>
                 <span className="dnum">{String(idx + 1).padStart(2, "0")}</span>
               </div>
-              <h4>{domain.title}</h4>
-              <p>{domain.description}</p>
+              <div className="dcopy">
+                <h4>{domain.title}</h4>
+                <p>{domain.description}</p>
+              </div>
             </article>
           );
         })}
