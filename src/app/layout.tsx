@@ -58,6 +58,10 @@ const JSON_LD = {
     jobTitle: PROFILE.role,
     description:
       "QA Engineer with 3+ years of experience across Android, iOS, Web, and Flutter applications, using AI-assisted automation and custom QA tools.",
+    worksFor: {
+      "@type": "Organization",
+      name: "Webnox Technologies Pvt Ltd",
+    },
     url: SITE_URL,
     image: `${SITE_URL}profile.jpg`,
     email: `mailto:${PROFILE.email}`,

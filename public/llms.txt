@@ -11,8 +11,9 @@
 - Phone: +91 73589 21423
 
 ## Experience
-- **QA Engineer · SPAN Technology Services Pvt Ltd** (Jun 2025 – Feb 2026, Full-time): Manual QA across Android, iOS, Web, and Flutter products; App Store Connect iOS releases; Trello defect tracking; primary client point of contact.
-- **Software Tester · Skyraan Technologies (OPC) Pvt Ltd** (Mar 2023 – May 2025, Full-time): Web-based US Tax Filing (1099 & W-2 modules), functional/regression/smoke/sanity testing, JIRA defect tracking, Agile/Scrum.
+- **Quality Assurance Engineer · Webnox Technologies Pvt Ltd** (Mar 9, 2026 – Present, Full-time): Cross-platform manual & exploratory QA across Web, Android, iOS, and Flutter; regression, smoke & sanity release validation; AI-assisted testing with Antigravity and custom QA utilities.
+- **QA Engineer · SPAN Technology Services Private Limited** (Jun 2025 – Feb 2026, Full-time): Manual QA on web-based US tax filing application (1099 & W-2 modules); functional, regression, smoke & sanity testing; JIRA defect tracking; Agile/Scrum ceremonies.
+- **Software Tester · Skyraan Technologies (OPC) Pvt Ltd** (Mar 2023 – May 2025, Full-time): Manual QA for Android, iOS, and website projects; Trello defect tracking; App Store Connect iOS app distribution; primary client point of contact.
 
 ## Education & Certification
 - **BCA – Bachelor of Computer Applications** — KG College of Arts and Science, Coimbatore (2018 – 2021)

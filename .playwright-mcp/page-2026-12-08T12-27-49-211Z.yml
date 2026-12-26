@@ -1,0 +1,358 @@
+- generic [active] [ref=e1]:
+  - banner:
+    - generic [ref=e2]:
+      - link "QA ." [ref=e3] [cursor=pointer]:
+        - /url: "#home"
+        - text: QA
+        - generic [ref=e5]: .
+      - navigation [ref=e6]:
+        - generic [ref=e7]:
+          - link "About" [ref=e8] [cursor=pointer]:
+            - /url: "#about"
+          - link "Skills" [ref=e9] [cursor=pointer]:
+            - /url: "#skills"
+          - link "Experience" [ref=e10] [cursor=pointer]:
+            - /url: "#experience"
+          - link "Awards" [ref=e11] [cursor=pointer]:
+            - /url: "#awards"
+          - link "Domain" [ref=e12] [cursor=pointer]:
+            - /url: "#domain"
+        - link "Hire me" [ref=e13] [cursor=pointer]:
+          - /url: "#hire"
+      - switch "Switch to dark theme" [checked] [ref=e18] [cursor=pointer]
+  - main [ref=e34]:
+    - generic [ref=e35]:
+      - generic [ref=e36]:
+        - generic [ref=e37]:
+          - paragraph [ref=e38]: Hi, I'm
+          - heading "Jegathiswaran U" [level=1] [ref=e39]
+          - heading "QA Engineer I ensure bug|" [level=2] [ref=e40]:
+            - generic [ref=e41]: QA Engineer
+            - generic [ref=e45]: I ensure bug|
+          - paragraph [ref=e46]: QA Engineer with 3+ years of experience across Android, iOS, Web and Flutter, using AI-assisted automation and custom QA tools to improve software quality.
+          - generic [ref=e47]:
+            - link "Get in touch" [ref=e48] [cursor=pointer]:
+              - /url: "#hire"
+            - link "Download Resume" [ref=e52] [cursor=pointer]:
+              - /url: /resume.pdf
+            - link "LinkedIn" [ref=e56] [cursor=pointer]:
+              - /url: https://www.linkedin.com/in/jegathiswaran-u-3a26a6246/
+            - link "Email" [ref=e61] [cursor=pointer]:
+              - /url: mailto:jegathiswaran.u@gmail.com
+          - generic "Platforms and expertise" [ref=e65]:
+            - button "Android" [ref=e66] [cursor=pointer]
+            - button "iOS" [ref=e67] [cursor=pointer]
+            - button "Web" [pressed] [ref=e68] [cursor=pointer]
+            - button "Flutter" [ref=e69] [cursor=pointer]
+            - button "Antigravity AI" [ref=e70] [cursor=pointer]
+        - generic [ref=e72]:
+          - generic [ref=e73]:
+            - generic [ref=e78]: QA Release Gate
+            - generic [ref=e79]: ALL PASSING
+          - tablist "QA focus areas" [ref=e81]:
+            - tab "Web & Tax" [selected] [ref=e82] [cursor=pointer]
+            - tab "Mobile & Flutter" [ref=e83] [cursor=pointer]
+            - tab "AI & Tools" [ref=e84] [cursor=pointer]
+          - generic [ref=e86]:
+            - generic [ref=e87]:
+              - generic [ref=e88]:
+                - emphasis [ref=e89]
+                - text: 1099 & W-2 Filing Validation
+              - generic [ref=e92]: Passed
+            - generic [ref=e93]:
+              - generic [ref=e94]:
+                - emphasis [ref=e95]
+                - text: Functional & Regression Suite
+              - generic [ref=e98]: Passed
+            - generic [ref=e99]:
+              - generic [ref=e100]:
+                - emphasis [ref=e101]
+                - text: GST & Commission Modules
+              - generic [ref=e104]: Passed
+            - generic [ref=e105]:
+              - generic [ref=e106]:
+                - emphasis [ref=e107]
+                - text: JIRA Defect Verification
+              - generic [ref=e110]: Verified
+          - generic [ref=e111]:
+            - generic [ref=e116]: 99%
+            - generic [ref=e117]:
+              - generic [ref=e118]:
+                - strong [ref=e119]: 3+ Years
+                - generic [ref=e120]: QA Experience
+              - generic [ref=e121]:
+                - strong [ref=e122]: 9 Domains
+                - generic [ref=e123]: End-to-End Tested
+              - generic [ref=e124]:
+                - strong [ref=e125]: 4 Stacks
+                - generic [ref=e126]: Web · Mobile · AI
+      - link "Scroll down" [ref=e127] [cursor=pointer]:
+        - /url: "#about"
+    - generic [ref=e129]:
+      - generic [ref=e130]:
+        - generic [ref=e131]:
+          - generic [ref=e132]: "01"
+          - generic [ref=e133]: /
+          - text: About
+        - heading "About me" [level=3] [ref=e134]
+        - paragraph [ref=e135]: Quality-focused engineering across mobile, web, and AI-assisted workflows.
+      - generic [ref=e136]:
+        - img "Jegathiswaran U – QA Engineer" [ref=e138]
+        - generic [ref=e139]:
+          - generic [ref=e140]:
+            - generic [ref=e141]:
+              - generic [ref=e142]: Profile Summary
+              - generic [ref=e143]: Manual · Mobile · AI QA
+            - paragraph [ref=e144]: Detail-oriented Quality Assurance Engineer with 3+ years of experience in manual testing across Android, iOS, Web, and Flutter applications. Skilled in identifying defects, designing effective test cases, validating application functionality, and ensuring seamless user experiences. Experienced in AI-assisted automation using Antigravity and developing custom QA tools to streamline testing workflows and improve overall software quality.
+          - generic [ref=e145]:
+            - generic [ref=e146]:
+              - generic [ref=e147]: 0+
+              - generic [ref=e152]: Years of Experience
+            - generic [ref=e153]:
+              - generic [ref=e154]: "0"
+              - generic [ref=e161]: Domain Knowledge
+            - generic [ref=e162]:
+              - generic [ref=e163]: AI
+              - generic [ref=e169]: Powered Automation
+    - generic [ref=e170]:
+      - generic [ref=e171]:
+        - generic [ref=e172]:
+          - generic [ref=e173]: "02"
+          - generic [ref=e174]: /
+          - text: Capabilities
+        - heading "Skills & Tooling" [level=3] [ref=e175]
+        - paragraph [ref=e176]: Manual precision, AI-assisted automation, and custom QA utilities.
+      - generic [ref=e177]:
+        - generic [ref=e178]:
+          - generic [ref=e179]:
+            - heading "Manual Testing" [level=4] [ref=e184]
+            - generic [ref=e185]: "10"
+          - generic [ref=e186]:
+            - generic [ref=e187]: Functional Testing
+            - generic [ref=e188]: Smoke Testing
+            - generic [ref=e189]: Sanity Testing
+            - generic [ref=e190]: Regression Testing
+            - generic [ref=e191]: Integration Testing
+            - generic [ref=e192]: System Testing
+            - generic [ref=e193]: Component Testing
+            - generic [ref=e194]: Compatibility Testing
+            - generic [ref=e195]: Usability Testing
+            - generic [ref=e196]: UAT
+        - generic [ref=e197]:
+          - generic [ref=e198]:
+            - heading "Automation & AI-Assisted Testing" [level=4] [ref=e203]
+            - generic [ref=e204]: "6"
+          - generic [ref=e205]:
+            - generic [ref=e206]: Antigravity
+            - generic [ref=e207]: Automation Script Development
+            - generic [ref=e208]: AI-Assisted Test Automation
+            - generic [ref=e209]: Test Script Generation
+            - generic [ref=e210]: Test Workflow Automation
+            - generic [ref=e211]: Automation Tool Development
+        - generic [ref=e212]:
+          - generic [ref=e213]:
+            - heading "QA Processes & Methodologies" [level=4] [ref=e217]
+            - generic [ref=e218]: "9"
+          - generic [ref=e219]:
+            - generic [ref=e220]: Test Case Design
+            - generic [ref=e221]: Test Scenario Creation
+            - generic [ref=e222]: Test Execution
+            - generic [ref=e223]: Defect Life Cycle
+            - generic [ref=e224]: Bug Reporting
+            - generic [ref=e225]: SDLC
+            - generic [ref=e226]: STLC
+            - generic [ref=e227]: Agile / Scrum
+            - generic [ref=e228]: Requirement Analysis
+        - generic [ref=e229]:
+          - generic [ref=e230]:
+            - heading "Tools & Platforms" [level=4] [ref=e234]
+            - generic [ref=e235]: "4"
+          - generic [ref=e236]:
+            - generic [ref=e237]: Jira
+            - generic [ref=e238]: Trello
+            - generic [ref=e239]: App Store Connect
+            - generic [ref=e240]: Antigravity
+        - generic [ref=e241]:
+          - generic [ref=e242]:
+            - heading "Testing Tool Development" [level=4] [ref=e248]
+            - generic [ref=e249]: "5"
+          - generic [ref=e250]:
+            - generic [ref=e251]: QA Utility Development
+            - generic [ref=e252]: Custom Testing Tools
+            - generic [ref=e253]: Test Workflow Optimization
+            - generic [ref=e254]: Testing Process Improvement
+            - generic [ref=e255]: AI-Assisted Development
+    - generic [ref=e256]:
+      - generic [ref=e257]:
+        - generic [ref=e258]:
+          - generic [ref=e259]: "03"
+          - generic [ref=e260]: /
+          - text: Career
+        - heading "Experience" [level=3] [ref=e261]
+        - paragraph [ref=e262]: 3+ years shipping reliable web, mobile, and cross-platform releases.
+      - generic [ref=e263]:
+        - article [ref=e265]:
+          - generic [ref=e266]:
+            - generic [ref=e267]:
+              - heading "Quality Assurance Engineer" [level=4] [ref=e268]
+              - paragraph [ref=e269]: Webnox Technologies Pvt Ltd
+            - generic [ref=e270]: Mar 9, 2026 – Present · Full-time
+          - generic [ref=e271]:
+            - generic [ref=e272]: Android
+            - generic [ref=e273]: iOS
+            - generic [ref=e274]: Web
+            - generic [ref=e275]: Flutter
+            - generic [ref=e276]: Antigravity AI
+          - list [ref=e277]:
+            - listitem [ref=e278]: Execute manual and exploratory testing across Web, Android, iOS, and Flutter applications to validate functionality, UI responsiveness, and cross-platform quality.
+            - listitem [ref=e279]: Design and run structured regression, smoke, and sanity test cycles alongside clear defect tracking and release verification before deployment.
+            - listitem [ref=e280]: Apply AI-assisted testing workflows with Antigravity and custom QA utilities to accelerate test coverage while maintaining strong attention to detail.
+        - article [ref=e282]:
+          - generic [ref=e283]:
+            - generic [ref=e284]:
+              - heading "QA Engineer" [level=4] [ref=e285]
+              - paragraph [ref=e286]: SPAN Technology Services Private Limited
+            - generic [ref=e287]: Jun 2025 – Feb 2026 · Full-time
+          - generic [ref=e288]:
+            - generic [ref=e289]: Web
+            - generic [ref=e290]: US Tax Filing (1099 & W-2)
+            - generic [ref=e291]: JIRA
+          - list [ref=e292]:
+            - listitem [ref=e293]: Performed manual testing on a web-based US tax filing application, focusing on 1099 and W-2 filing modules to ensure accuracy and regulatory compliance.
+            - listitem [ref=e294]: Analyzed business requirements, functional specifications, and user stories to design and execute detailed test cases and test scenarios.
+            - listitem [ref=e295]: Conducted functional, regression, smoke, and sanity testing across multiple releases.
+            - listitem [ref=e296]: Identified, logged, and tracked defects using JIRA, ensuring proper prioritization and timely resolution.
+            - listitem [ref=e297]: Actively participated in Agile/Scrum ceremonies including sprint planning, daily stand-ups, sprint reviews, and retrospectives.
+            - listitem [ref=e298]: Collaborated closely with developers, product owners, and business analysts to clarify requirements and verify fixes.
+            - listitem [ref=e299]: Verified bug fixes and performed re-testing to ensure issues were resolved without impacting existing functionality.
+            - listitem [ref=e300]: Ensured application quality by validating end-to-end tax filing workflows, data accuracy, and user experience.
+        - article [ref=e302]:
+          - generic [ref=e303]:
+            - generic [ref=e304]:
+              - heading "Software Tester" [level=4] [ref=e305]
+              - paragraph [ref=e306]: Skyraan Technologies (OPC) Pvt Ltd
+            - generic [ref=e307]: Mar 2023 – May 2025 · Full-time
+          - generic [ref=e308]:
+            - generic [ref=e309]: Android
+            - generic [ref=e310]: iOS
+            - generic [ref=e311]: Web
+            - generic [ref=e312]: Trello
+            - generic [ref=e313]: App Store Connect
+          - list [ref=e314]:
+            - listitem [ref=e315]: Conducted manual testing for Android, iOS, and website projects.
+            - listitem [ref=e316]: Designed and executed comprehensive test plans and test cases based on business requirements and functional specifications.
+            - listitem [ref=e317]: Identified, documented, and tracked defects using Trello, ensuring their resolution.
+            - listitem [ref=e318]: Collaborated with developers in a development environment to clarify requirements and resolve issues.
+            - listitem [ref=e319]: Ensured the bug-free stability of project deliverables.
+            - listitem [ref=e320]: Researched and documented new features for updates.
+            - listitem [ref=e321]: Distributed iOS apps via App Store Connect (App Store).
+            - listitem [ref=e322]: Managed client project inquiries, acting as the primary point of contact to ensure clear communication and project alignment.
+            - listitem [ref=e323]: Maintained strong relationships with clients, ensuring their ongoing satisfaction and project success.
+    - generic [ref=e324]:
+      - generic [ref=e325]:
+        - generic [ref=e326]:
+          - generic [ref=e327]: "04"
+          - generic [ref=e328]: /
+          - text: Credentials
+        - heading "Education & Certification" [level=3] [ref=e329]
+      - generic [ref=e330]:
+        - article [ref=e331]:
+          - text: "2021"
+          - generic [ref=e332]: Degree
+          - heading "BCA – Bachelor of Computer Applications" [level=4] [ref=e338]
+          - paragraph [ref=e339]: KG College of Arts and Science, Coimbatore
+          - generic [ref=e343]: 2018 – 2021
+        - article [ref=e348]:
+          - text: "2022"
+          - generic [ref=e349]: Certification
+          - heading "Software Testing" [level=4] [ref=e355]
+          - paragraph [ref=e356]: QSpiders – Software Testing Training Institute, Bengaluru
+          - generic [ref=e360]: 2021 – 2022
+    - generic [ref=e365]:
+      - generic [ref=e366]:
+        - generic [ref=e367]:
+          - generic [ref=e368]: "05"
+          - generic [ref=e369]: /
+          - text: Recognition
+        - heading "Awards & Recognition" [level=3] [ref=e370]
+        - paragraph [ref=e371]: Honoured for quality precision, ownership and attention to detail.
+      - article [ref=e372]:
+        - button "View full Certificate of Appreciation" [ref=e374] [cursor=pointer]:
+          - img "Certificate of Appreciation awarded to Jegathiswaran U by Webnox Technologies Pvt Ltd for Good Attention to Detail in QA" [ref=e375]
+          - generic [ref=e376]: View Certificate
+        - generic [ref=e380]:
+          - heading "Certificate of Appreciation" [level=4] [ref=e381]
+          - paragraph [ref=e382]: Webnox Technologies Pvt Ltd · Coimbatore
+          - blockquote [ref=e383]: “Good Attention to Detail in QA”
+          - paragraph [ref=e384]:
+            - text: Presented to
+            - strong [ref=e385]: Jegathiswaran U
+            - text: in recognition of thorough quality assurance execution, defect prevention, and dedicated contribution toward achieving company goals.
+          - button "Inspect Full Certificate" [ref=e387] [cursor=pointer]
+    - generic [ref=e393]:
+      - generic [ref=e394]:
+        - generic [ref=e395]:
+          - generic [ref=e396]: "06"
+          - generic [ref=e397]: /
+          - text: Domains
+        - heading "Domain Knowledge" [level=3] [ref=e398]
+        - paragraph [ref=e399]: Business domains I have tested and understand end to end.
+      - generic [ref=e400]:
+        - article [ref=e401]:
+          - generic [ref=e402]: "01"
+          - generic [ref=e410]:
+            - heading "E-commerce" [level=4] [ref=e411]
+            - paragraph [ref=e412]: "Single-vendor and multi-vendor marketplaces: catalog, cart, checkout, orders, vendor onboarding and payouts."
+        - article [ref=e413]:
+          - generic [ref=e414]: "02"
+          - generic [ref=e421]:
+            - heading "Taxi Application" [level=4] [ref=e422]
+            - paragraph [ref=e423]: Testing of booking, driver matching, trip lifecycle, fare calculation, payments and ratings.
+        - article [ref=e424]:
+          - generic [ref=e425]: "03"
+          - generic [ref=e431]:
+            - heading "Job Search Platform" [level=4] [ref=e432]
+            - paragraph [ref=e433]: "Candidate and employer flows: profiles, job posting, search and filters, applications and notifications."
+        - article [ref=e434]:
+          - generic [ref=e435]: "04"
+          - generic [ref=e441]:
+            - heading "US Tax Filing" [level=4] [ref=e442]
+            - paragraph [ref=e443]: 1099 and W-2 filing modules with focus on accuracy, compliance and end-to-end workflows.
+        - article [ref=e444]:
+          - generic [ref=e445]: "05"
+          - generic [ref=e452]:
+            - heading "ERP Products" [level=4] [ref=e453]
+            - paragraph [ref=e454]: Cross-module business workflows, data consistency and integration between modules.
+        - article [ref=e455]:
+          - generic [ref=e456]: "06"
+          - generic [ref=e464]:
+            - heading "CRM" [level=4] [ref=e465]
+            - paragraph [ref=e466]: Leads, contacts, deals and pipeline management, follow-ups and reporting.
+        - article [ref=e467]:
+          - generic [ref=e468]: "07"
+          - generic [ref=e474]:
+            - heading "Real Estate Application" [level=4] [ref=e475]
+            - paragraph [ref=e476]: Property listings, search and filters, enquiries, agent and buyer flows.
+        - article [ref=e477]:
+          - generic [ref=e478]: "08"
+          - generic [ref=e484]:
+            - heading "Subscription & Commission" [level=4] [ref=e485]
+            - paragraph [ref=e486]: Plans, renewals and commission calculation, with GST tax module validation on invoices and payouts.
+        - article [ref=e487]:
+          - generic [ref=e488]: "09"
+          - generic [ref=e494]:
+            - heading "Google Ads Revenue" [level=4] [ref=e495]
+            - paragraph [ref=e496]: "Ad revenue modules: ad placement, earnings tracking and revenue reporting."
+    - generic [ref=e498]:
+      - heading "Let's work together" [level=3] [ref=e499]
+      - paragraph [ref=e500]: Looking for a detail-oriented QA Engineer for Android, iOS, Web, Flutter, or AI-assisted automation? Based in Coimbatore, Tamil Nadu.
+      - generic [ref=e501]:
+        - button "Send an enquiry" [ref=e502] [cursor=pointer]
+        - link "jegathiswaran.u@gmail.com" [ref=e506] [cursor=pointer]:
+          - /url: mailto:jegathiswaran.u@gmail.com
+        - link "LinkedIn" [ref=e510] [cursor=pointer]:
+          - /url: https://www.linkedin.com/in/jegathiswaran-u-3a26a6246/
+        - link "+91 73589 21423" [ref=e514] [cursor=pointer]:
+          - /url: tel:+917358921423
+    - generic [ref=e517]: © 2026 Jegathiswaran U. All rights reserved.
+  - alert [ref=e518]

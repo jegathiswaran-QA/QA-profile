@@ -8,7 +8,7 @@ export function Experience() {
         index="03"
         eyebrow="Career"
         title="Experience"
-        subtitle="3 years shipping reliable web, mobile, and cross-platform releases."
+        subtitle="3+ years shipping reliable web, mobile, and cross-platform releases."
       />
 
       <div className="timeline">
